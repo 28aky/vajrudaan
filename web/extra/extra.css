@@ -1,0 +1,213 @@
+/* VAJR UDAAN 1.4.0 - additions to the bundle's stylesheet (web/extra/apply.py appends this).
+ * The sortie table fits the page: no scrolling to the right. */
+.sortie-table.fit{width:100%}
+.sortie-table.fit td,.sortie-table.fit th{padding:7px 8px;vertical-align:top}
+.sortie-table.fit th{white-space:nowrap}
+.sortie-table.fit .th-sub{font-size:10.5px;font-weight:500;opacity:.8;white-space:nowrap}
+.sortie-table.fit .st-who{margin-top:4px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.sortie-table.fit .stops-cell{min-width:250px}
+.sortie-table.fit .inner-stops td{padding:4px 6px}
+.sortie-table.fit .st-load{line-height:1.35}
+.sortie-table.fit .note-cell{min-width:0;width:16%;font-size:11.5px;line-height:1.35}
+.sortie-table.fit .st-status{min-width:104px}
+.sortie-table.fit .sortie-status{min-width:0}
+.sortie-table.fit .route-steps li{font-size:12.5px}
+.sortie-table.fit tr.grand-total .muted{color:#ffffffcc}
+@media (max-width:1280px){
+  .sortie-table.fit td,.sortie-table.fit th{padding:6px 6px;font-size:12.5px}
+  .sortie-table.fit .stops-cell{min-width:220px}
+  .sortie-table.fit .inner-stops{font-size:12px}
+}
+
+/* 1.6.0 - Air Maint Report page (the DIV_AQ's printed format) */
+.am-report{max-width:860px;margin:0 auto}
+.am-ref{text-align:center;margin:4px 0 6px;font-size:13px}
+.am-title{border:1.5px solid #1b2a3c;background:#fff;text-align:center;font-weight:800;font-size:16px;padding:8px;letter-spacing:.3px}
+.am-card{padding:0!important;margin-top:10px;overflow:hidden}
+.am-table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+.am-table th,.am-table td{border:1px solid #2b3a4d;padding:4px 6px;text-align:center;vertical-align:middle}
+.am-table thead th{background:#fff;color:#111;font-weight:700}
+.am-table th.am-sec{background:#e5eaf2;font-size:14px;letter-spacing:.3px}
+.am-table td.am-base{font-weight:600}
+.am-table tr.am-flown td{background:#f3f8ff;font-weight:600}
+.am-table tr.am-total td{font-weight:800}
+.am-table tr.am-sum td:first-child{font-weight:700}
+.am-table tr.am-sum th{background:#fff}
+.am-note{padding:4px 8px;margin:0}
+.am-quick{display:flex;gap:6px;align-items:center;height:38px}
+.am-busy{opacity:.55}
+
+/* 1.6.0: top bar "Heptrs today" (heli-today.js) */
+.ops-heli{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ht-chips{display:inline-flex;gap:4px;flex-wrap:wrap}
+.ht-chip{display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border-radius:9px;font-size:11.5px;
+  font-weight:600;background:#ffffff14;color:#e6edf5;cursor:default;white-space:nowrap}
+.ht-chip::before{content:"";width:7px;height:7px;border-radius:50%;background:#3fb96b}
+.ht-chip.ht-limited::before{background:var(--gold)}
+.ht-chip.ht-off,.ht-chip.ht-no_flying{color:#f3b7b0;text-decoration:line-through;text-decoration-thickness:1px}
+.ht-chip.ht-off::before,.ht-chip.ht-no_flying::before{background:#e5534b}
+.ht-down{color:#f3b7b0;font-weight:600}
+.ops-strip strong.ht-stop{color:#f3b7b0}
+
+/* 1.6.0: the DIV_AQ's alerts in the top bar (heli-today.js, ALv) */
+.al-wrap{position:relative;margin-left:auto;display:inline-flex}
+.al-btn{background:#ffffff14;color:#d3deeb;border:1px solid #ffffff26;border-radius:14px;padding:2px 10px;font:inherit;
+  font-size:12.5px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.al-btn:hover{background:#ffffff24}
+.al-btn.al-new{background:var(--gold);color:#142c4c;border-color:var(--gold)}
+.al-btn.al-new strong{color:#142c4c}
+.al-btn.al-bad{background:#c0392b;color:#fff;border-color:#e5534b;animation:al-pulse 2s ease-in-out 3}
+.al-count{margin-left:6px;padding:0 6px;border-radius:8px;background:#ffffff33;font-weight:600}
+@keyframes al-pulse{50%{box-shadow:0 0 0 4px #e5534b55}}
+.al-panel{position:absolute;right:0;top:calc(100% + 8px);width:min(620px,92vw);max-height:70vh;overflow:auto;z-index:50;
+  background:#fff;color:var(--ink,#13233a);border:1px solid #c9d4e2;border-radius:10px;box-shadow:0 12px 32px #0a1a2f40;
+  padding:12px 14px;font-size:13px;text-align:left}
+.al-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.al-head strong{font-size:14px}
+.al-tools{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.al-empty{margin:12px 0}
+.al-list{list-style:none;margin:0;padding:0}
+.al-item{border:1px solid #dde4ee;border-left:4px solid var(--gold);border-radius:8px;padding:8px 10px;margin-bottom:8px}
+.al-item.al-conflict{border-left-color:#c0392b}
+.al-item.al-seen{opacity:.62;border-left-color:#c9d4e2}
+.al-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.al-meta .btn{margin-left:auto}
+.al-item ul{margin:6px 0 0;padding-left:18px}
+.al-item li{margin:2px 0;overflow-wrap:anywhere}
+.al-line-bad{color:#b03a2e;font-weight:600}
+.al-panel strong{color:inherit;font-family:inherit;font-size:13.5px;letter-spacing:0}
+.al-panel .al-head strong{font-size:14.5px}
+.al-meta .muted{flex:1 1 auto;text-align:left}
+.ops-strip .al-btn strong{font-size:12.5px}
+
+/* 1.7.0: Projections (projections-page.js) */
+.pj-bar{display:flex;flex-direction:column;gap:12px}
+.pj-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pj-nav h2{margin:0 8px;min-width:180px;text-align:center}
+.pj-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.pj-stat{border-radius:8px;padding:8px 12px;display:flex;flex-direction:column;gap:2px;border:1px solid}
+.pj-stat span{font-size:12px;text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+.pj-stat strong{font-size:19px}
+.pj-stat.pj-g{background:#eaf7ef;border-color:#b5e0c4;color:#17643a}
+.pj-stat.pj-r{background:#fdeeed;border-color:#f2bdb8;color:#a3271b}
+.pj-legend{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pj-legend .pj-badge{margin-left:10px}
+.pj-legend .pj-badge:first-child{margin-left:0}
+.pj-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding:12px}
+.pj-wd{text-align:center;font-weight:700;font-size:12px;color:#5a6b80;text-transform:uppercase;padding:2px 0}
+.pj-cell{min-height:104px;border:1px solid #dde4ee;border-radius:8px;padding:6px;background:#fff;display:flex;flex-direction:column;gap:4px;min-width:0}
+.pj-blank{background:transparent;border-color:transparent}
+.pj-off{background:#f4f6f9;color:#9aa7b6}
+.pj-past{background:#fbfcfd}
+.pj-today{border:2px solid var(--gold);box-shadow:0 0 0 2px #d9a21b33}
+.pj-top{display:flex;justify-content:space-between;align-items:flex-start;gap:4px}
+.pj-num{font-weight:700;font-size:15px;line-height:1.4}
+.pj-badges{display:flex;flex-direction:column;align-items:flex-end;gap:3px;min-width:0}
+.pj-badge{display:inline-block;border-radius:6px;padding:1px 6px;font-size:11.5px;white-space:nowrap;color:#fff;cursor:default}
+.pj-badge strong{color:#fff}
+.pj-green{background:#1e8a4c}
+.pj-red{background:#c0392b}
+.pj-body{display:flex;flex-direction:column;gap:2px;margin-top:auto}
+.pj-line{font-size:11.5px;line-height:1.3;overflow-wrap:anywhere}
+.pj-g{color:#17643a}
+.pj-r{color:#a3271b}
+.pj-warn{color:#9a6a00}
+.pj-nofly{color:#5a6b80;font-style:italic}
+.pj-plan{color:#1b64be}
+.pj-inline{margin-left:10px;font-weight:600}
+@media (max-width:1100px){.pj-badge{font-size:10.5px;padding:1px 4px}.pj-cell{min-height:96px}}
+/* 1.7.0: one more menu item (Projections): keep the menu on one line on 1280 px screens */
+@media (max-width:1340px){.topbar{gap:16px;padding:0 16px}.topbar nav{gap:0}
+  .topbar nav{min-width:0}.topbar nav a{padding:17px 8px 15px;font-size:13.5px;letter-spacing:0;display:flex;align-items:center;line-height:1.15}}
+
+/* 1.8.0: Arrange tabs (nav-order.js) */
+.nv-back{position:fixed;inset:0;background:#0a1a2f73;z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:70px 16px;overflow:auto}
+.nv-box{background:#fff;color:var(--ink);border-radius:10px;box-shadow:0 16px 40px #0a1a2f55;padding:18px 20px;width:min(460px,100%)}
+.nv-box h2{margin:0 0 4px}
+.nv-list{list-style:none;margin:12px 0;padding:0;display:grid;gap:6px}
+.nv-item{display:flex;align-items:center;gap:8px;border:1px solid var(--line,#dde4ee);border-radius:8px;padding:6px 8px;background:#fbfcfd;cursor:grab;user-select:none}
+.nv-item:hover{border-color:#9db3cf}
+.nv-item.nv-drag{opacity:.45;border-style:dashed}
+.nv-grip{color:#7a8a9e;font-size:15px}
+.nv-pos{width:20px;text-align:right;color:#7a8a9e;font-size:12px}
+.nv-label{flex:1;font-weight:600}
+.nv-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nv-gap{flex:1}
+
+/* 1.8.1: Completed / Amended / Not completed for each sortie (sortie-table.js) */
+.st-report{display:flex;flex-direction:column;gap:4px;margin-top:6px;align-items:stretch}
+.st-report .btn{white-space:nowrap;justify-content:center}
+.st-report .st-no{color:#a3271b;border-color:#e3a8a2}
+.st-report .st-no:hover{background:#fdeeed}
+
+/* 1.9.0 one-day plan form (plan-form.js) */
+.pf-pick{margin:4px 0 10px}
+.pf-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 8px}
+.pf-all{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.pf-lines tbody.pf-list{border-top:2px solid #d5deea}
+.pf-lines tr.pf-head td{background:#f4f7fb;vertical-align:top}
+.pf-lines tr.pf-line td:nth-child(2){padding-left:22px}
+.pf-lines table{width:100%}
+.pf-lines tr.pf-off td,.pf-lines tbody.pf-off td{opacity:.45}
+.pf-tag{display:inline-block;margin-left:6px;padding:0 6px;border-radius:9px;font-size:11px;background:#e8eef7;color:#33507a;vertical-align:1px}
+.pf-tag.pf-ret{background:#fde8e8;color:#9b1c1c}
+.pf-ord{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.pf-ask{width:min(520px,100%)}
+.pf-ask .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+/* 1.9.0 sortie table: a whole day not completed at once */
+.sortie-table tr.st-bulk td{background:#fbfcfd;padding:6px 10px}
+.st-bulk-form{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.st-bulk-form input{flex:1 1 220px;min-width:0;max-width:360px}
+
+/* 1.9.0 Season Pace : Brigade-wise */
+.bp-table{width:100%}
+.bp-table th:nth-child(5),.bp-table th:nth-child(6){width:22%}
+.bp-cell{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.bp-track{flex:1;min-width:60px;display:block;height:12px;background:#e6ebf1;border-radius:6px;overflow:hidden}
+.bp-track .hbar-fill{display:block;height:100%;border-radius:6px}
+.bp-key::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--k);margin-right:6px;vertical-align:-1px}
+.bp-state{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;background:#eef1f5;color:#44506a;white-space:nowrap}
+.bp-state.good{background:#e3f4e8;color:#1d6b35}
+.bp-state.warn{background:#fdf1d8;color:#8a5a00}
+.bp-state.bad{background:#fde8e8;color:#9b1c1c}
+
+/* 1.9.0 Air Maint: Overall Summary; printing the page prints only the report */
+.am-sum-table td.am-bde{text-align:left;font-weight:700}
+@media print{
+  .topbar,.ops-strip,.opsbar,.ops-bar,footer,.page-head,.filters,.am-legend,.am-note,.note,.alert,nav{display:none!important}
+  main{max-width:none!important;padding:0!important}
+  body,.shell{background:#fff!important}
+  .am-report{max-width:none}
+  .am-card{box-shadow:none!important;border:0!important;break-inside:avoid}
+  .am-table tr.am-flown td{background:#fff!important}
+}
+
+/* 1.9.0 Approved Sorties, day by day */
+.sp-days{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 16px!important}
+.sp-days-label{font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.sp-chips{display:flex;gap:8px;flex-wrap:wrap}
+.sp-chip{display:grid;gap:2px;text-align:left;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font:inherit;color:var(--ink)}
+.sp-chip span{font-size:11px;color:var(--muted)}
+.sp-chip.today{border-color:#d9a21b}
+.sp-chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.sp-chip.on span{color:#d5deea}
+.sp-chip.arch{border-style:dashed}
+.sp-day-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0 6px}
+.sp-day-head h2{margin:0;font-size:18px}
+.sp-arch{margin-top:24px}
+.sp-arch-head{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;padding:0;cursor:pointer;font:inherit;text-align:left}
+.sp-arch-head h2{margin:0}
+.sp-arch-toggle{margin-left:auto;font-weight:600;color:var(--link)}
+.sp-arch table{margin-top:10px}
+.sp-arch tr.sp-row-on td{background:#eef4fc}
+.downloads>span.muted{white-space:nowrap}
+
+/* 1.9.0 Projections as a report */
+.pj-tabs{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 8px}
+.pj-rep{max-width:960px;margin:0 auto}
+.pj-rep .am-table td.am-bde{text-align:left;font-weight:600}
+.pj-rep-g .am-title{border-color:#1d6b35;color:#1d6b35}
+.pj-rep-r .am-title{border-color:#9b1c1c;color:#9b1c1c}
+.day-tabs .pj-tab-g.on{background:#1d6b35;border-color:#1d6b35;color:#fff}
+.day-tabs .pj-tab-r.on{background:#9b1c1c;border-color:#9b1c1c;color:#fff}
+.am-report:has(.am-sum-table){max-width:none}

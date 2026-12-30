@@ -1,0 +1,28 @@
+[Unit]
+Description=VAJR UDAAN - heli sortie planner (web app)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=vudaan
+Group=vudaan
+EnvironmentFile=/etc/vudaan/vudaan.env
+Environment=PYTHONPATH=/opt/vudaan/current/src
+Environment=PYTHONDONTWRITEBYTECODE=1
+WorkingDirectory=/opt/vudaan/current
+# Bring the database up to the version in use (does nothing when it already is).
+ExecStartPre=/opt/vudaan/python/bin/python3 -m alembic upgrade head
+ExecStart=/opt/vudaan/python/bin/python3 -m vhot.cli serve --config ${VUDAAN_CONFIG} --host ${VUDAAN_HOST} --port ${VUDAAN_PORT}
+Restart=on-failure
+RestartSec=5
+# Hardening: the app may write only its data folder.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/vudaan
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

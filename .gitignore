@@ -1,0 +1,22 @@
+# --- never in the repository: real data and settings ---
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+FINAL V UDAAN/initial-data/
+/config/
+
+# --- too large / release files (kept outside git) ---
+FINAL V UDAAN/runtime/
+FINAL V UDAAN/patches/
+FINAL V UDAAN/patches.zip
+
+# --- local build and tool files ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+.claude/
+.DS_Store
+*.log

@@ -1,0 +1,6 @@
+[Unit]
+Description=VAJR UDAAN - daily backup of the database and settings
+
+[Service]
+Type=oneshot
+ExecStart=/opt/vudaan/bin/backup.sh daily
